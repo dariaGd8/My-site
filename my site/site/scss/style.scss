@@ -1,0 +1,12 @@
+// Главный файл: только подключает остальные части (порядок важен)
+@import 'variables';
+@import 'base';
+@import 'header';
+@import 'home';
+@import 'gallery';
+@import 'projects';
+@import 'certifications';
+@import 'contacts';
+@import 'not-found';
+@import 'footer';
+@import 'modal';

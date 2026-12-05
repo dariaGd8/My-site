@@ -1,0 +1,122 @@
+// ===== Общие стили =====
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font: 400 16px Roboto, Arial, sans-serif;
+  color: $dark;
+  background: $white;
+  overflow-x: hidden;
+}
+
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+
+// Контейнер 1170px. Слева отступ 50vw - 585px: при окне 1440px это ровно 135px, как в макете.
+// (vw считается вместе с полосой прокрутки, поэтому полоса не сдвигает вёрстку относительно макета)
+.w { position: relative; width: 1170px; margin: 0 0 0 calc(50vw - 585px); }
+
+// Заголовок: тонкая серая строка и жирная тёмная
+.title { font: 300 64px/64px Roboto; color: $gray; }
+.title b { display: block; font-weight: 700; color: $dark; }
+
+// Страницы Gallery, Projects, Certifications, Contacts: заголовок на 63px ниже шапки
+.page { padding-top: 63px; }
+.page-line { height: 1px; margin-top: 30px; background: $light; }
+// Галерея и Projects: до подвала 233px, как в макете (там стоял переключатель слайдов): 113px здесь + 120px отступ подвала
+.page--gap { padding-bottom: 113px; }
+
+// ===== Кнопка 222×71 =====
+// Текст и стрелка стоят по координатам из макета (у каждой кнопки свои)
+.btn {
+  position: relative;
+  display: block;
+  width: 222px;
+  height: 71px;
+  background: $dark;
+  color: $white;
+  font: 400 12px/12px Roboto;
+  letter-spacing: 2.4px;
+  text-transform: uppercase;
+  border: 0;
+  cursor: pointer;
+  transition: background-color .25s, color .25s, transform .25s, box-shadow .25s;
+}
+.btn span { position: absolute; top: 30px; white-space: nowrap; }
+.btn svg { position: absolute; top: 24px; @include size(24px, 24px); transition: transform .25s; }
+
+// Белая кнопка (на светлых блоках)
+.btn--light { background: $white; color: $dark; }
+
+// Где стоят текст и стрелка у каждой кнопки
+.btn--read span { left: 35px; }
+.btn--read svg { left: 134px; }
+.btn--all span { left: 39px; }
+.btn--all svg { left: 158px; }
+.btn--send span { left: 47px; }
+.btn--send svg { left: 149px; }
+.btn--view span { left: 52px; }
+.btn--view svg { left: 146px; }
+.btn--view-first span { left: 42px; }
+.btn--view-first svg { left: 146px; }
+.btn--contact span { left: 71px; }
+.btn--back span { left: 50px; }
+.btn--back svg { left: 160px; }
+
+// Наведение: кнопка приподнимается, темнеет, стрелка уезжает вправо
+.btn:hover { background: #000; transform: translateY(-3px); box-shadow: 0 10px 20px rgba(0, 0, 0, .18); }
+.btn:hover svg { transform: translateX(6px); }
+.btn--light:hover { background: $dark; color: $white; }
+// Нажатие: кнопка «вдавливается»
+.btn:active { transform: translateY(0); box-shadow: none; }
+.btn:focus-visible { outline: 2px solid $dark; outline-offset: 3px; }
+
+// ===== Поля формы =====
+.fld { position: relative; display: block; }
+.fld + .fld { margin-top: 10px; }
+
+.field {
+  display: block;
+  width: 100%;
+  height: 46px;
+  padding: 0 21px;
+  background: $field;
+  border: 0;
+  color: $dark;
+  font: 400 14px Roboto;
+  letter-spacing: .56px;
+}
+.fld:nth-child(even) .field { height: 45px; }   // в макете высоты полей 46 и 45 по очереди
+.fld--area .field { height: 147px; padding-top: 14px; resize: none; }
+.field:focus { outline: 0; box-shadow: inset 0 0 0 1px $dark; }
+.field:user-invalid { box-shadow: inset 0 0 0 1px $red; }   // красная рамка после неверного заполнения
+
+// Подпись внутри поля (как placeholder, но со звёздочкой красного цвета).
+// Пропадает, когда в поле начали печатать (поэтому у поля placeholder=" ")
+.fld__label {
+  position: absolute;
+  left: 21px;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  color: #8d8d8d;
+  font: 400 14px Roboto;
+  letter-spacing: .56px;
+  pointer-events: none;
+}
+.fld__label b { color: $red; font-weight: 400; }
+.fld--area .fld__label { align-items: flex-start; padding-top: 14px; }
+.field:focus + .fld__label,
+.field:not(:placeholder-shown) + .fld__label { display: none; }
+
+// ===== Планшет и телефон =====
+@include tablet {
+  .w { width: auto; margin: 0; padding: 0 20px; }
+  .page--gap { padding-bottom: 0; }
+  .title { font-size: 44px; line-height: 46px; overflow-wrap: anywhere; }
+  .btn { max-width: 100%; }
+}
+@include phone {
+  .title { font-size: 36px; line-height: 40px; }
+  .page { padding-top: 40px; }
+}

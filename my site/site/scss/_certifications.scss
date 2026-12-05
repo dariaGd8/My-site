@@ -1,0 +1,19 @@
+// ===== Страница Certifications: по центру текст «сертификатов пока нет» =====
+.certs { display: flex; flex-direction: column; min-height: 785px; }   // подвал стоит на 1007px, как в макете
+.certs__empty {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font: 300 28px/36px Roboto;
+  color: $gray;
+}
+
+@include tablet {
+  .certs { min-height: 0; }
+  .certs__empty { min-height: 240px; }
+}
+@include phone {
+  .certs__empty { min-height: 200px; font-size: 22px; line-height: 30px; }
+}

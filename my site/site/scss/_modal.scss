@@ -1,0 +1,65 @@
+// ===== Окна «Ask a question» и «Thank you!» (без JS) =====
+// Ссылка <a href="#ask"> открывает окно с id="ask" (так работает :target).
+// Ссылка <a href="#close"> закрывает: такого якоря на странице нет, поэтому ни одно окно не открыто.
+.modal {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 100;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, .5);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .25s, visibility .25s;
+}
+.modal:target { opacity: 1; visibility: visible; }
+.modal:target .modal__box { transform: none; }
+
+// Клик по тёмному фону закрывает окно
+.modal__backdrop { @include place(0, 0); width: 100%; height: 100%; }
+
+.modal__box {
+  position: relative;
+  z-index: 1;
+  width: 469px;
+  max-width: 100%;
+  max-height: 100%;
+  overflow: auto;
+  padding: 26px 39px 28px;
+  background: $white;
+  transform: translateY(16px);
+  transition: transform .25s;
+}
+.modal__title { margin-bottom: 26px; text-align: center; font: 700 21px/25px Roboto; letter-spacing: .84px; }
+
+// Крестик: серый, область нажатия 44×44 (сам значок 14×14 стоит как в макете)
+.modal__close { position: absolute; right: 25px; top: 17px; @include size(44px, 44px); display: flex; align-items: center; justify-content: center; color: #8d8d8d; transition: color .2s, transform .2s; }
+.modal__close:hover { color: $dark; transform: rotate(90deg); }
+
+// Галочка «согласен с политикой»
+.agree { display: grid; grid-template-columns: 24px 1fr; gap: 16px; margin: 6px 0 0; height: 68px; }
+.agree input { appearance: none; @include size(24px, 24px); background: $field; cursor: pointer; }
+.agree input:checked { background: $field url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.500l4.500 4.500L19 7.500' fill='none' stroke='%23333' stroke-width='2'/%3E%3C/svg%3E") center / 24px no-repeat; }
+.agree input:user-invalid { outline: 1px solid $red; }
+.agree label { margin-top: 9px; font: 400 14px/16px Roboto; letter-spacing: .42px; cursor: pointer; }
+.modal .btn { width: 100%; height: 42px; }
+.modal .btn span { left: 0; right: 0; top: 15px; text-align: center; }
+
+// Окно «Thank you!» (516×421 как в макете)
+.modal__box--ok { width: 516px; padding: 44px 62px 22px; text-align: center; }
+.modal__box--ok .modal__close { right: 1px; top: 6px; }
+.ok__icon { display: block; margin: 0 auto; }
+.ok__title { margin-top: 24px; font: 700 24px/26px Roboto; letter-spacing: .72px; }
+.ok__text { max-width: 330px; margin: 27px auto 41px; font: 900 14px/26px Roboto; letter-spacing: .42px; color: #4f4f4f; }
+
+@include phone {
+  .modal__box { padding: 24px 20px; }
+  .modal__box--ok { padding: 36px 20px 20px; }
+  .modal__close { right: 4px; top: 4px; }
+  .ok__text { margin: 20px auto 30px; }
+}

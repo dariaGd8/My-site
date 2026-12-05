@@ -1,0 +1,43 @@
+// ===== Цвета из макета =====
+$dark: #333;        // основной тёмный (Gray 1)
+$gray: #bdbdbd;     // светлые заголовки (Gray 4)
+$light: #f2f2f2;    // тонкие линии и большие цифры (Gray 6)
+$card: #fbfbfb;     // фон блоков
+$field: #f3f3f3;    // фон полей формы
+$footer-bg: #2c2c2c;
+$white: #fff;
+$red: #c30000;      // звёздочка у обязательных полей
+
+// ===== Ширины экрана =====
+// Шире $tablet сайт выглядит как в макете (1440px).
+// Уже $tablet блоки встают друг под другом, а меню прячется в бургер.
+$tablet: 1240px;
+$phone: 700px;
+$tiny: 360px;
+
+// ===== Миксины (готовые кусочки, которые подключаются через @include) =====
+
+// Правила внутри @include tablet { ... } работают на планшете и телефоне (экран уже $tablet)
+@mixin tablet {
+  @media (max-width: $tablet) { @content; }
+}
+// Правила внутри @include phone { ... } работают только на телефоне
+@mixin phone {
+  @media (max-width: $phone) { @content; }
+}
+// Совсем узкие экраны
+@mixin tiny {
+  @media (max-width: $tiny) { @content; }
+}
+
+// Поставить элемент по координатам из макета: @include place(левый_край, верхний_край)
+@mixin place($x, $y) {
+  position: absolute;
+  left: $x;
+  top: $y;
+}
+// Задать размер: @include size(ширина, высота)
+@mixin size($w, $h) {
+  width: $w;
+  height: $h;
+}

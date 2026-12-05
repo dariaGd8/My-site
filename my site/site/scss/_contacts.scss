@@ -1,0 +1,33 @@
+// ===== Страница Contacts =====
+.contacts-page { position: relative; }
+
+// Блок с адресом. Координаты из макета (отсчёт от верха страницы под шапкой; заголовок стоит ниже на 63px)
+.info { position: relative; height: 504px; }
+.info__company { @include place(0, 225px); width: 280px; font: 300 16px/25px Roboto; }
+.info__company b { display: block; font: 700 18px/21px Roboto; }
+.info__phone { @include place(0, 315px); font: 700 18px/21px Roboto; }
+.info__email { @include place(0, 389px); font: 300 16px/19px Roboto; }
+.info .btn { @include place(0, 441px); }
+
+// Карта: настоящая карта Google в рамке. Рамка идёт от середины экрана до правого края
+.map { position: absolute; top: 3px; left: calc(50vw - 70px); right: 0; height: 501px; border: 1px solid #000; overflow: hidden; }
+// iframe шире рамки, чтобы центр карты (точка) пришёлся на тёмный кружок
+.map iframe { @include place(-446px, 0); @include size(2000px, 430px); border: 0; }
+.map__pin { @include place(526px, 188px); @include size(55px, 55px); border-radius: 50%; background: rgba(0, 0, 0, .18); pointer-events: none; }
+.map__pin::after { content: ""; @include place(15px, 15px); @include size(25px, 25px); border-radius: 50%; background: $dark; }
+
+@include tablet {
+  .info { height: auto; padding-bottom: 30px; }
+  .info__company, .info__phone, .info__email { position: static; margin-top: 30px; }
+  .info__company { width: auto; }
+  .info__phone, .info__email { display: block; }
+  .info .btn { position: relative; left: auto; top: auto; margin-top: 30px; }
+  .contacts-page { display: flex; flex-direction: column; }
+  .contacts-page .info { width: 100%; }
+  .map { position: relative; order: 2; top: auto; left: auto; right: auto; height: 320px; margin: 0 20px 60px; }
+  .map iframe { left: 0; width: 100%; height: 100%; }
+  .map__pin { left: 50%; top: 50%; margin: -27px 0 0 -27px; }
+}
+@include phone {
+  .map { height: 260px; }
+}

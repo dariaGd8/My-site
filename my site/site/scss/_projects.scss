@@ -1,0 +1,35 @@
+// ===== Страница Projects: три строки 1170×435 =====
+// Строка = слева картинка, справа блок с текстом. Строка сделана на flex,
+// поэтому при сужении экрана картинка и текст сжимаются вместе, а картинка не «плющится» (object-fit: cover).
+.row { display: flex; height: 435px; margin-top: 60px; background: $card; }
+.page-line + .row { margin-top: 29px; }   // первая строка на 29px ниже линии
+
+// Слева обёртка с картинкой. Картинка заполняет обёртку целиком и не влияет на высоту строки
+.row__pic { position: relative; flex: none; width: 670px; }
+.row__img { @include place(0, 0); @include size(100%, 100%); object-fit: cover; }
+.row__img--low { object-position: center bottom; }   // у этой фото дом внизу, поэтому обрезаем сверху
+
+// Блок справа: тексты стоят по координатам из макета (отсчёт от края блока)
+.row__body { position: relative; flex: 1; }
+.row__title { @include place(30px, 30px); font: 300 40px Roboto; color: $gray; }
+.row__text { @include place(30px, 150px); width: 400px; font: 300 16px/25px Roboto; color: #000; }
+.row .btn { @include place(30px, 334px); }
+
+// Планшет: картинка и текст остаются рядом, но текст идёт по порядку (а не по координатам)
+@include tablet {
+  .row { height: auto; min-height: 435px; }
+  .row__pic { width: 57.265%; }   // 670 из 1170
+  .row__body { padding: 30px; }
+  .row__title, .row__text { position: static; }
+  .row__text { width: auto; max-width: 400px; margin-top: 40px; }
+  .row .btn { position: relative; left: auto; top: auto; margin-top: 40px; }
+}
+// Телефон: картинка сверху на всю ширину, пропорции как в макете (670×435)
+@include phone {
+  .row { display: block; min-height: 0; }
+  .row__pic { width: 100%; aspect-ratio: 670 / 435; }
+  .row__body { padding: 24px 20px 30px; }
+  .row__title { font-size: 30px; }
+  .row__text { margin-top: 20px; }
+  .row .btn { margin-top: 24px; }
+}

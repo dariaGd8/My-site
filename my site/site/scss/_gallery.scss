@@ -1,0 +1,11 @@
+// ===== Галерея: 5 колонок по 210px, высота плитки 260px =====
+.gallery { display: grid; grid-template-columns: repeat(5, 210px); gap: 30px; margin-top: 30px; }
+.gallery img { width: 100%; height: 260px; object-fit: cover; background: #c4c4c4; }
+
+@include tablet {
+  .gallery { grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .gallery img { height: auto; aspect-ratio: 210 / 260; }
+}
+@include phone {
+  .gallery { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+}

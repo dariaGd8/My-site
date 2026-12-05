@@ -1,0 +1,81 @@
+// ===== Шапка (высота 102px) =====
+.header { position: relative; z-index: 20; height: 102px; }
+.header .w { height: 102px; }
+
+// Логотип: значок и подпись (координаты из макета)
+.logo { @include place(0, 29px); @include size(70px, 44px); color: $dark; transition: transform .3s, opacity .3s; }
+.logo:hover { transform: scale(1.06); opacity: .75; }
+.logo__icon { @include place(23px, 0); @include size(26px, 25px); }
+.logo__text { @include place(0, 31px); width: 70px; font: 500 7px/12px Roboto; letter-spacing: .4px; text-transform: uppercase; white-space: nowrap; }
+
+// Меню: каждый пункт стоит по своей координате
+.nav a {
+  position: absolute;
+  top: 45px;
+  color: $dark;
+  font: 400 12px/12px Roboto;
+  letter-spacing: 2.4px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.nav a:nth-child(1) { left: 414px; }   // Main
+.nav a:nth-child(2) { left: 528px; }   // Gallery
+.nav a:nth-child(3) { left: 654px; }   // Projects
+.nav a:nth-child(4) { left: 785px; }   // Certifications
+.nav a:nth-child(5) { left: 957px; }   // Contacts
+// В макете на странице Gallery слово Main стоит на 3px левее, чем на остальных
+.page-gallery .nav a:nth-child(1) { left: 411px; }
+
+// Две тонкие линии сверху и снизу: у активной страницы видны всегда,
+// у остальных «выезжают» при наведении (верхняя слева, нижняя справа)
+.nav a::before,
+.nav a::after {
+  content: "";
+  position: absolute;
+  left: -14px;
+  right: -14px;
+  height: 1px;
+  background: $dark;
+  transform: scaleX(0);
+  transition: transform .35s ease;
+}
+.nav a::before { top: -5px; transform-origin: left; }
+.nav a::after { bottom: -4px; transform-origin: right; }
+.nav a:hover::before, .nav a:hover::after,
+.nav a:focus-visible::before, .nav a:focus-visible::after,
+.nav a.on::before, .nav a.on::after { transform: scaleX(1); }
+.nav a:focus-visible { outline: 0; }
+
+// Бургер (на компьютере скрыт)
+.burger { display: none; position: relative; @include size(44px, 44px); background: none; border: 0; cursor: pointer; transition: opacity .25s; }
+.burger:hover { opacity: .6; }
+.burger span, .burger span::before, .burger span::after {
+  content: "";
+  position: absolute;
+  left: 10px;
+  width: 24px;
+  height: 2px;
+  background: $dark;
+  transition: .2s;
+}
+.burger span { top: 21px; }
+.burger span::before { left: 0; top: -7px; }
+.burger span::after { left: 0; top: 7px; }
+// открытое меню: полоски превращаются в крестик
+.burger.open span { background: transparent; }
+.burger.open span::before { top: 0; transform: rotate(45deg); }
+.burger.open span::after { top: 0; transform: rotate(-45deg); }
+
+// ===== Планшет и телефон: логотип слева, бургер справа, меню выпадает вниз =====
+@include tablet {
+  .header .w { display: flex; align-items: center; justify-content: space-between; }
+  .logo { position: relative; top: 0; }
+  .burger { display: block; }
+
+  .nav { display: none; position: absolute; top: 102px; left: 0; right: 0; padding: 10px 20px 20px; background: $white; border-bottom: 1px solid $light; }
+  .nav.open { display: block; }
+  .nav a { position: static; display: block; padding: 16px 0; font-size: 14px; line-height: 14px; transition: padding-left .25s; }
+  .nav a:hover { padding-left: 10px; }
+  .nav a[aria-current] { font-weight: 700; }   // в выпадающем меню жирным выделена текущая страница
+  .nav a::before, .nav a::after { display: none; }
+}
